@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Scrapify — API Routes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090b11;
+        --panel: rgba(148, 163, 184, 0.055);
+        --panel-strong: rgba(148, 163, 184, 0.09);
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f8fafc;
+        --muted: #a6b0c3;
+        --blue: #3b82f6;
+        --violet: #a78bfa;
+        --cyan: #22d3ee;
+        --get: #34d399;
+        --post: #60a5fa;
+        --put: #fbbf24;
+        --patch: #c084fc;
+        --delete: #f87171;
+        --mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: Inter, system-ui, -apple-system, sans-serif;
+        --display: Poppins, Inter, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+      }
+      body {
+        font-family: var(--sans);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      /* ---------- persistent background ---------- */
+      .bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(620px 480px at 18% 12%, rgba(167, 139, 250, 0.22), transparent 62%),
+          radial-gradient(760px 620px at 88% 96%, rgba(34, 211, 238, 0.16), transparent 66%),
+          radial-gradient(900px 700px at 60% 40%, rgba(59, 130, 246, 0.08), transparent 70%);
+      }
+      .bg-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        will-change: transform, opacity;
+      }
+      #glow-a {
+        left: -60px;
+        top: -80px;
+        width: 900px;
+        height: 820px;
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.34), transparent 68%);
+      }
+      #glow-b {
+        right: -80px;
+        bottom: -110px;
+        width: 960px;
+        height: 880px;
+        background: radial-gradient(circle, rgba(34, 211, 238, 0.26), transparent 68%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: -60px;
+        background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1.5px, transparent 1.5px);
+        background-size: 46px 46px;
+        opacity: 0.55;
+        will-change: transform;
+      }
+      .bg-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(1200px 800px at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+      }
+
+      /* ---------- clips ---------- */
+      .clip.scene {
+        z-index: 2;
+      }
+
+      /* ---------- app window ---------- */
+      .app {
+        position: absolute;
+        left: 360px;
+        top: 240px;
+        width: 1200px;
+        height: 800px;
+        border-radius: 24px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        box-shadow:
+          0 40px 90px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+        will-change: transform, opacity;
+      }
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(148, 163, 184, 0.03);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 19px;
+        color: #06121f;
+        background: linear-gradient(135deg, var(--cyan), var(--blue) 60%, var(--violet));
+      }
+      .nav {
+        display: flex;
+        gap: 30px;
+        font-size: 16px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .nav .active {
+        color: var(--text);
+        position: relative;
+      }
+      .nav .active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -22px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--blue), var(--violet));
+      }
+
+      .app-body {
+        padding: 24px 30px;
+      }
+      .s1-center {
+        margin-top: 236px;
+      }
+      .app-head {
+        margin-bottom: 14px;
+      }
+      .app-title {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 30px;
+        letter-spacing: -0.01em;
+      }
+      .app-sub {
+        margin: 6px 0 0;
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      /* url bar */
+      .urlbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 72px;
+        padding: 0 12px 0 22px;
+        border-radius: 16px;
+        background: rgba(6, 10, 18, 0.6);
+        border: 1px solid var(--border);
+      }
+      .globe {
+        flex: none;
+        width: 26px;
+        height: 26px;
+      }
+      .url-text {
+        font-family: var(--mono);
+        font-size: 21px;
+        color: #dbe4f1;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .caret {
+        display: inline-block;
+        width: 3px;
+        height: 26px;
+        margin-left: 2px;
+        vertical-align: -5px;
+        background: var(--cyan);
+        border-radius: 2px;
+      }
+      .url-spacer {
+        flex: 1;
+      }
+      .scrape-btn {
+        flex: none;
+        height: 52px;
+        padding: 0 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 20px;
+        color: #05101d;
+        background: linear-gradient(120deg, var(--cyan), var(--blue) 55%, var(--violet));
+        box-shadow: 0 10px 26px rgba(59, 130, 246, 0.4);
+        will-change: transform;
+      }
+
+      /* cursor */
+      .cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        z-index: 6;
+        will-change: transform, opacity;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+      }
+
+      /* ---------- overlay copy ---------- */
+      .overlay-copy {
+        position: absolute;
+        left: 120px;
+        top: 84px;
+        width: 1600px;
+        z-index: 4;
+      }
+      .kicker {
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 18px;
+        letter-spacing: 0.32em;
+        color: var(--cyan);
+        margin-bottom: 14px;
+      }
+      .headline {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+      .headline .accent {
+        color: var(--violet);
+      }
+      .rule {
+        width: 132px;
+        height: 5px;
+        margin-top: 22px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--blue), var(--violet), var(--cyan));
+        transform-origin: left center;
+      }
+
+      /* ---------- endpoints ---------- */
+      .stats {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .stat {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 14px;
+        background: var(--panel-strong);
+        border: 1px solid var(--border);
+      }
+      .stat-num {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-num.blue {
+        color: var(--blue);
+      }
+      .stat-num.violet {
+        color: var(--violet);
+      }
+      .stat-num.cyan {
+        color: var(--cyan);
+      }
+      .stat-label {
+        margin-top: 8px;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .results {
+        will-change: transform, opacity;
+      }
+      .group-head {
+        margin: 16px 0 8px;
+        font-family: var(--mono);
+        font-size: 16px;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .group-head:first-child {
+        margin-top: 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 46px;
+        padding: 0 16px;
+        border-radius: 11px;
+        background: rgba(148, 163, 184, 0.045);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        margin-bottom: 6px;
+        will-change: transform, opacity;
+      }
+      .method {
+        flex: none;
+        min-width: 76px;
+        text-align: center;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+      }
+      .method.get {
+        color: var(--get);
+        background: rgba(52, 211, 153, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.36);
+      }
+      .method.post {
+        color: var(--post);
+        background: rgba(96, 165, 250, 0.14);
+        border: 1px solid rgba(96, 165, 250, 0.36);
+      }
+      .method.put {
+        color: var(--put);
+        background: rgba(251, 191, 36, 0.14);
+        border: 1px solid rgba(251, 191, 36, 0.36);
+      }
+      .method.delete {
+        color: var(--delete);
+        background: rgba(248, 113, 113, 0.14);
+        border: 1px solid rgba(248, 113, 113, 0.36);
+      }
+      .path {
+        font-family: var(--mono);
+        font-size: 20px;
+        color: #cbd5e1;
+      }
+
+      /* loading */
+      .loading-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        height: 72px;
+        padding: 0 26px;
+        border-radius: 16px;
+        background: rgba(6, 10, 18, 0.5);
+        border: 1px solid var(--border);
+      }
+      .spinner {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 3px solid rgba(148, 163, 184, 0.22);
+        border-top-color: var(--cyan);
+        will-change: transform;
+      }
+      .loading-text {
+        font-size: 22px;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      /* ---------- tabs + code ---------- */
+      .tabs {
+        display: flex;
+        gap: 10px;
+        padding: 6px;
+        border-radius: 14px;
+        background: rgba(6, 10, 18, 0.5);
+        border: 1px solid var(--border);
+        width: fit-content;
+        margin-bottom: 20px;
+      }
+      .tab {
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .tab.on-ts {
+        color: #06121f;
+        background: linear-gradient(120deg, var(--cyan), var(--blue));
+      }
+      .tab.on-api {
+        color: #06121f;
+        background: linear-gradient(120deg, var(--blue), var(--violet));
+      }
+      .code {
+        padding: 24px 28px;
+        border-radius: 16px;
+        background: rgba(6, 10, 18, 0.62);
+        border: 1px solid var(--border);
+        font-family: var(--mono);
+        font-size: 22px;
+        line-height: 1.55;
+        color: #cbd5e1;
+      }
+      .code-line {
+        white-space: pre;
+        will-change: opacity, transform;
+      }
+      .code-caret {
+        display: inline-block;
+        width: 11px;
+        height: 22px;
+        vertical-align: -3px;
+        background: var(--cyan);
+        border-radius: 2px;
+      }
+      .kw {
+        color: var(--violet);
+      }
+      .fn {
+        color: var(--cyan);
+      }
+      .type {
+        color: var(--blue);
+      }
+      .str {
+        color: var(--get);
+      }
+      .arg {
+        color: #e2e8f0;
+      }
+      .jkey {
+        color: var(--cyan);
+      }
+
+      /* ---------- outro ---------- */
+      .outro {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 4;
+        padding: 0 160px;
+      }
+      .logo-lockup {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        will-change: transform;
+      }
+      .logo-mark {
+        display: grid;
+        place-items: center;
+        width: 92px;
+        height: 92px;
+        border-radius: 24px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 52px;
+        color: #06121f;
+        background: linear-gradient(135deg, var(--cyan), var(--blue) 55%, var(--violet));
+        box-shadow: 0 0 70px rgba(96, 165, 250, 0.5);
+      }
+      .logo-word {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 96px;
+        letter-spacing: -0.02em;
+      }
+      .outro-line {
+        margin: 42px 0 0;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 58px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+      .outro-line .accent {
+        color: var(--violet);
+      }
+      .outro-sub {
+        margin: 20px 0 0;
+        font-size: 30px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .outro-glow {
+        position: absolute;
+        left: 50%;
+        top: 40%;
+        width: 900px;
+        height: 700px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 66%);
+        filter: blur(40px);
+        z-index: 3;
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="21.5"
+    >
+      <!-- persistent background -->
+      <div class="bg" aria-hidden="true">
+        <div class="bg-glow" id="glow-a"></div>
+        <div class="bg-glow" id="glow-b"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-vignette"></div>
+      </div>
+
+      <!-- ============ SCENE 1 — hook ============ -->
+      <section class="clip scene" id="s1" data-start="0" data-duration="4.0">
+        <div class="overlay-copy" id="s1-copy">
+          <div class="kicker">SCRAPIFY · API ROUTES</div>
+          <h1 class="headline" id="s1-headline">Point it at an API.</h1>
+          <div class="rule" id="s1-rule"></div>
+        </div>
+
+        <div class="app" id="s1-app">
+          <div class="navbar">
+            <div class="brand"><span class="mark">S</span> Scrapify</div>
+            <div class="nav">
+              <span>Home</span><span>Scraper</span><span class="active">API Routes</span><span>History</span>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="s1-center">
+            <div class="app-head">
+              <h2 class="app-title">API Routes</h2>
+              <p class="app-sub">Detect an API</p>
+            </div>
+            <div class="urlbar" id="s1-urlbar">
+              <svg class="globe" id="s1-globe" viewBox="0 0 24 24" fill="none" stroke="rgba(148,163,184,0.7)" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" />
+              </svg>
+              <span class="url-text" id="s1-url"></span>
+              <span class="url-spacer"></span>
+              <div class="scrape-btn" id="s1-scrape">Scrape</div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="cursor" id="s1-cursor" viewBox="0 0 24 24" opacity="0">
+          <path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 14 L19 14 Z" fill="#F8FAFC" stroke="#0b1220" stroke-width="1.2" />
+        </svg>
+      </section>
+
+      <!-- ============ SCENE 2 — endpoint flood ============ -->
+      <section class="clip scene" id="s2" data-start="3.7" data-duration="5.8">
+        <div class="overlay-copy" id="s2-copy">
+          <div class="kicker">SCRAPIFY · API ROUTES</div>
+          <h1 class="headline" id="s2-head-a">Every endpoint.</h1>
+          <h1 class="headline" id="s2-head-b" style="position: absolute; left: 0; top: 32px; opacity: 0">
+            Every method.
+          </h1>
+          <div class="rule" id="s2-rule"></div>
+        </div>
+
+        <div class="app" id="s2-app">
+          <div class="navbar">
+            <div class="brand"><span class="mark">S</span> Scrapify</div>
+            <div class="nav">
+              <span>Home</span><span>Scraper</span><span class="active">API Routes</span><span>History</span>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="loading-row" id="s2-loading">
+              <div class="spinner" id="s2-spin"></div>
+              <div class="loading-text">Analyzing API surface…</div>
+            </div>
+
+            <div class="results" id="s2-results" style="opacity: 0">
+              <div class="app-head">
+                <h2 class="app-title">Discovered API</h2>
+                <p class="app-sub">Detected via hybrid pipeline · spec, AI and heuristics</p>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-num blue" id="ep-count">0</div>
+                  <div class="stat-label">Endpoints</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num violet" id="coll-count">0</div>
+                  <div class="stat-label">Collections</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-num cyan">5</div>
+                  <div class="stat-label">Methods</div>
+                </div>
+              </div>
+
+              <div class="group-head" id="h1">pet</div>
+              <div class="row" id="r1"><span class="method get">GET</span><span class="path">/pet/findByStatus</span></div>
+              <div class="row" id="r2"><span class="method get">GET</span><span class="path">/pet/{petId}</span></div>
+              <div class="row" id="r3"><span class="method post">POST</span><span class="path">/pet</span></div>
+              <div class="row" id="r4"><span class="method delete">DELETE</span><span class="path">/pet/{petId}</span></div>
+
+              <div class="group-head" id="h2">store</div>
+              <div class="row" id="r5"><span class="method post">POST</span><span class="path">/store/order</span></div>
+
+              <div class="group-head" id="h3">user</div>
+              <div class="row" id="r6"><span class="method get">GET</span><span class="path">/user/login</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 3 — typed client ============ -->
+      <section class="clip scene" id="s3" data-start="9.2" data-duration="4.8">
+        <div class="overlay-copy" id="s3-copy">
+          <div class="kicker">SCRAPIFY · API ROUTES</div>
+          <h1 class="headline" id="s3-head">A typed <span class="accent">TypeScript</span> client.</h1>
+          <div class="rule" id="s3-rule"></div>
+        </div>
+
+        <div class="app" id="s3-app">
+          <div class="navbar">
+            <div class="brand"><span class="mark">S</span> Scrapify</div>
+            <div class="nav">
+              <span>Home</span><span>Scraper</span><span class="active">API Routes</span><span>History</span>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="tabs" id="s3-tabs">
+              <div class="tab" id="s3-tab-detect">Detected</div>
+              <div class="tab" id="s3-tab-ts">TypeScript</div>
+              <div class="tab" id="s3-tab-api">OpenAPI</div>
+            </div>
+            <div class="code" id="s3-code">
+              <div class="code-line l1"><span class="kw">export async function</span> <span class="fn">getPetById</span>(</div>
+              <div class="code-line l2">  <span class="arg">petId</span>: <span class="type">number</span>,</div>
+              <div class="code-line l3">): <span class="type">Promise</span>&lt;<span class="type">Pet</span>&gt; {</div>
+              <div class="code-line l4">  <span class="kw">return</span> request(<span class="str">`/pet/${petId}`</span>, {</div>
+              <div class="code-line l5">    method: <span class="str">"GET"</span>,</div>
+              <div class="code-line l6">  });</div>
+              <div class="code-line l7">} <span class="code-caret" id="s3-caret"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 4 — openapi spec ============ -->
+      <section class="clip scene" id="s4" data-start="13.7" data-duration="3.8">
+        <div class="overlay-copy" id="s4-copy">
+          <div class="kicker">SCRAPIFY · API ROUTES</div>
+          <h1 class="headline" id="s4-head">And an OpenAPI 3.0 spec.</h1>
+          <div class="rule" id="s4-rule"></div>
+        </div>
+
+        <div class="app" id="s4-app">
+          <div class="navbar">
+            <div class="brand"><span class="mark">S</span> Scrapify</div>
+            <div class="nav">
+              <span>Home</span><span>Scraper</span><span class="active">API Routes</span><span>History</span>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="tabs" id="s4-tabs">
+              <div class="tab" id="s4-tab-detect">Detected</div>
+              <div class="tab" id="s4-tab-ts">TypeScript</div>
+              <div class="tab" id="s4-tab-api">OpenAPI</div>
+            </div>
+            <div class="code" id="s4-spec" style="position: relative">
+              <div class="outro-glow" id="s4-glow" style="opacity: 0"></div>
+              <div class="code-line q1">{</div>
+              <div class="code-line q2">  <span class="jkey">"openapi"</span>: <span class="str">"3.0.0"</span>,</div>
+              <div class="code-line q3">  <span class="jkey">"info"</span>: { <span class="jkey">"title"</span>: <span class="str">"Swagger Petstore"</span> },</div>
+              <div class="code-line q4">  <span class="jkey">"paths"</span>: {</div>
+              <div class="code-line q5">    <span class="jkey">"/pet/{petId}"</span>: {</div>
+              <div class="code-line q6">      <span class="jkey">"get"</span>: { <span class="jkey">"operationId"</span>: <span class="str">"getPetById"</span> }</div>
+              <div class="code-line q7">    }</div>
+              <div class="code-line q8">  }</div>
+              <div class="code-line q9">}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 5 — outro ============ -->
+      <section class="clip scene" id="s5" data-start="17.2" data-duration="4.3">
+        <div class="outro-glow" id="s5-glow" style="opacity: 0"></div>
+        <div class="outro" id="s5-outro">
+          <div class="logo-lockup" id="s5-logo">
+            <span class="logo-mark" id="s5-mark">S</span>
+            <span class="logo-word" id="s5-word">Scrapify</span>
+          </div>
+          <h1 class="outro-line" id="s5-line">
+            Turn any website into <span class="accent">structured data</span>.
+          </h1>
+          <p class="outro-sub" id="s5-sub">Now it does APIs too.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= audio ================= -->
+    <audio
+      id="bg-music"
+      data-start="0"
+      data-duration="21.5"
+      data-track-index="10"
+      data-volume="0.32"
+      data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.9,"v":0.32},{"t":19.6,"v":0.32},{"t":21.4,"v":0}]}]}'
+      src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
+    ></audio>
+
+    <!-- keyboard ticks (typing) -->
+    <audio id="k1" data-start="1.05" data-duration="0.25" data-track-index="11" data-volume="0.5" src="assets/sfx/keyboard/keypress-001.wav"></audio>
+    <audio id="k2" data-start="1.22" data-duration="0.25" data-track-index="12" data-volume="0.5" src="assets/sfx/keyboard/keypress-003.wav"></audio>
+    <audio id="k3" data-start="1.39" data-duration="0.25" data-track-index="13" data-volume="0.5" src="assets/sfx/keyboard/keypress-005.wav"></audio>
+    <audio id="k4" data-start="1.56" data-duration="0.25" data-track-index="14" data-volume="0.5" src="assets/sfx/keyboard/keypress-002.wav"></audio>
+    <audio id="k5" data-start="1.73" data-duration="0.25" data-track-index="15" data-volume="0.5" src="assets/sfx/keyboard/keypress-007.wav"></audio>
+    <audio id="k6" data-start="1.90" data-duration="0.25" data-track-index="16" data-volume="0.5" src="assets/sfx/keyboard/keypress-004.wav"></audio>
+    <audio id="k7" data-start="2.07" data-duration="0.25" data-track-index="17" data-volume="0.5" src="assets/sfx/keyboard/keypress-006.wav"></audio>
+    <audio id="k8" data-start="2.24" data-duration="0.25" data-track-index="18" data-volume="0.5" src="assets/sfx/keyboard/keypress-008.wav"></audio>
+    <audio id="k9" data-start="2.41" data-duration="0.25" data-track-index="19" data-volume="0.5" src="assets/sfx/keyboard/keypress-001.wav"></audio>
+    <audio id="k10" data-start="2.58" data-duration="0.25" data-track-index="20" data-volume="0.5" src="assets/sfx/keyboard/keypress-005.wav"></audio>
+    <audio id="k11" data-start="2.75" data-duration="0.25" data-track-index="21" data-volume="0.5" src="assets/sfx/keyboard/keypress-003.wav"></audio>
+    <audio id="k12" data-start="2.92" data-duration="0.25" data-track-index="22" data-volume="0.5" src="assets/sfx/keyboard/keypress-007.wav"></audio>
+
+    <!-- scrape click -->
+    <audio id="sfx-scrape" data-start="3.3" data-duration="0.02" data-track-index="30" data-volume="0.8" src="assets/sfx/interface/click_003.ogg"></audio>
+
+    <!-- endpoint rows -->
+    <audio id="sfx-row1" data-start="5.03" data-duration="0.11" data-track-index="31" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-row2" data-start="5.53" data-duration="0.11" data-track-index="32" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-row3" data-start="6.03" data-duration="0.11" data-track-index="33" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-row4" data-start="6.52" data-duration="0.11" data-track-index="34" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-row5" data-start="7.52" data-duration="0.11" data-track-index="35" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-row6" data-start="8.52" data-duration="0.11" data-track-index="36" data-volume="0.55" src="assets/sfx/interface/drop_001.ogg"></audio>
+
+    <!-- tab switches -->
+    <audio id="sfx-ts-tab" data-start="9.6" data-duration="0.05" data-track-index="40" data-volume="0.6" src="assets/sfx/interface/select_008.ogg"></audio>
+    <audio id="sfx-api-tab" data-start="14.0" data-duration="0.05" data-track-index="41" data-volume="0.6" src="assets/sfx/interface/select_008.ogg"></audio>
+
+    <!-- typed client reveal -->
+    <audio id="sfx-ts" data-start="9.85" data-duration="0.19" data-track-index="42" data-volume="0.7" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+
+    <!-- openapi spec reveal (beat-locked 16.02) -->
+    <audio id="sfx-api" data-start="16.02" data-duration="0.13" data-track-index="43" data-volume="0.6" src="assets/sfx/interface/bong_001.ogg"></audio>
+
+    <!-- final logo bell (beat-locked 20.02) -->
+    <audio id="sfx-logo" data-start="20.02" data-duration="1.48" data-track-index="44" data-volume="0.75" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+
+    <script>
+      (function () {
+        var gsap = window.gsap;
+        var root = document.querySelector('[data-composition-id="main"]');
+        var compositionId = root.dataset.compositionId;
+        var tl = gsap.timeline({ paused: true });
+
+        function q(sel) {
+          return document.querySelector(sel);
+        }
+        function qa(sel) {
+          return Array.prototype.slice.call(document.querySelectorAll(sel));
+        }
+
+        // ---------- background ambient ----------
+        tl.fromTo(
+          "#glow-a",
+          { scale: 0.94, opacity: 0.75 },
+          { scale: 1.08, opacity: 1, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 8 },
+          0,
+        );
+        tl.fromTo(
+          "#glow-b",
+          { scale: 1.06, opacity: 0.55 },
+          { scale: 0.92, opacity: 0.9, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: 7 },
+          0,
+        );
+        tl.fromTo(
+          ".bg-grid",
+          { y: 0, x: 0 },
+          { y: -46, x: -23, duration: 21.5, ease: "none" },
+          0,
+        );
+
+        // ---------- SCENE 1 ----------
+        tl.fromTo("#s1-app", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.05);
+        tl.fromTo("#s1-copy", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25);
+        tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.55);
+        tl.fromTo("#s1-urlbar", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.7);
+
+        // globe lights up as typing begins
+        tl.to("#s1-globe", { duration: 0.3, attr: { stroke: "#22d3ee" } }, 1.0);
+        tl.to("#s1-globe", { scale: 1.12, duration: 0.25, ease: "back.out(3)" }, 1.0);
+        tl.to("#s1-globe", { scale: 1, duration: 0.2, ease: "power2.out" }, 1.25);
+
+        // typewriter
+        var URL_TEXT = "https://petstore.swagger.io/v2/swagger.json";
+        var typing = { i: 0 };
+        var urlEl = q("#s1-url");
+        tl.fromTo(
+          typing,
+          { i: 0 },
+          {
+            i: URL_TEXT.length,
+            duration: 2.05,
+            ease: "none",
+            onUpdate: function () {
+              urlEl.textContent = URL_TEXT.slice(0, Math.round(typing.i));
+            },
+          },
+          1.0,
+        );
+
+        // cursor enters and clicks Scrape
+        tl.fromTo("#s1-cursor", { opacity: 0, x: 980, y: 600, scale: 1 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.95);
+        tl.to("#s1-cursor", { x: 1445, y: 646, duration: 0.4, ease: "power2.inOut" }, 3.15);
+        tl.to("#s1-cursor", { scale: 0.82, duration: 0.09, ease: "power2.in" }, 3.55);
+        tl.to("#s1-cursor", { scale: 1, duration: 0.16, ease: "back.out(3)" }, 3.64);
+        tl.fromTo("#s1-scrape", { scale: 1 }, { scale: 0.9, duration: 0.09, ease: "power2.in" }, 3.55);
+        tl.to("#s1-scrape", { scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 3.64);
+        tl.fromTo(
+          "#s1-scrape",
+          { boxShadow: "0 10px 26px rgba(59,130,246,0.4)" },
+          { boxShadow: "0 0 70px rgba(34,211,238,0.85)", duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" },
+          3.55,
+        );
+
+        // scene 1 out
+        tl.to("#s1", { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.62);
+
+        // ---------- SCENE 2 ----------
+        tl.fromTo("#s2-app", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.72);
+        tl.fromTo("#s2-copy", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.9);
+        tl.fromTo("#s2-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 4.1);
+        tl.to("#s2-spin", { rotation: 360, duration: 0.85, ease: "none", repeat: 4 }, 3.9);
+        tl.to("#s2-loading", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.45);
+
+        tl.fromTo("#s2-results", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.6);
+
+        // stat count-ups
+        var eps = { n: 0 };
+        var cts = { n: 0 };
+        var epEl = q("#ep-count");
+        var collEl = q("#coll-count");
+        tl.fromTo(eps, { n: 0 }, { n: 19, duration: 0.6, ease: "power2.out", immediateRender: false, onUpdate: function () { epEl.textContent = String(Math.round(eps.n)); } }, 4.75);
+        tl.fromTo(cts, { n: 0 }, { n: 3, duration: 0.5, ease: "power2.out", immediateRender: false, onUpdate: function () { collEl.textContent = String(Math.round(cts.n)); } }, 4.9);
+
+        // overlay copy swap
+        tl.to("#s2-head-a", { opacity: 1, duration: 0.35, ease: "power2.out" }, 4.5);
+        tl.to("#s2-head-a", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.0);
+        tl.fromTo("#s2-head-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 8.25);
+
+        // group headers + rows — beat-grid: 4.99/5.03, 5.53, 6.03, 6.52, 7.52, 8.52
+        tl.fromTo("#h1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 4.99);
+        var rows = [
+          ["#r1", 5.03],
+          ["#r2", 5.53],
+          ["#r3", 6.03],
+          ["#r4", 6.52],
+          ["#h2", 7.02],
+          ["#r5", 7.52],
+          ["#h3", 8.02],
+          ["#r6", 8.52],
+        ];
+        rows.forEach(function (item) {
+          tl.fromTo(
+            item[0],
+            { opacity: 0, x: -18 },
+            { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" },
+            item[1],
+          );
+        });
+
+        tl.to("#s2", { opacity: 0, duration: 0.35, ease: "power2.in" }, 9.15);
+
+        // ---------- SCENE 3 ----------
+        tl.fromTo("#s3-app", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.22);
+        tl.fromTo("#s3-copy", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.35);
+        tl.fromTo("#s3-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 9.6);
+        tl.fromTo("#s3-tabs", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 9.35);
+
+        // tab highlight: Detected -> TypeScript
+        tl.set("#s3-tab-ts", { color: "#06121f", backgroundImage: "linear-gradient(120deg,#22d3ee,#3b82f6)" }, 9.6);
+        tl.set("#s3-tab-detect", { color: "#a6b0c3" }, 9.6);
+
+        // code panel
+        tl.fromTo("#s3-code", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 9.7);
+        tl.fromTo(
+          "#s3-code .code-line",
+          { opacity: 0, x: -14 },
+          { opacity: 1, x: 0, duration: 0.28, ease: "power2.out", stagger: 0.14 },
+          9.85,
+        );
+
+        tl.to("#s3", { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.65);
+
+        // ---------- SCENE 4 ----------
+        tl.fromTo("#s4-app", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 13.72);
+        tl.fromTo("#s4-copy", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 13.85);
+        tl.fromTo("#s4-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 14.1);
+        tl.fromTo("#s4-tabs", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 13.85);
+        tl.set("#s4-tab-api", { color: "#06121f", backgroundImage: "linear-gradient(120deg,#3b82f6,#a78bfa)" }, 14.0);
+        tl.set("#s4-tab-ts", { color: "#a6b0c3", backgroundImage: "none" }, 14.0);
+
+        // spec panel reveals
+        tl.fromTo("#s4-spec", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 14.15);
+        tl.fromTo(
+          "#s4-spec .code-line",
+          { opacity: 0, x: -14 },
+          { opacity: 1, x: 0, duration: 0.26, ease: "power2.out", stagger: 0.11 },
+          14.3,
+        );
+
+        // beat-locked: 16.02s — spec document locks with a glow pulse on the strong cue
+        tl.fromTo(
+          "#s4-glow",
+          { opacity: 0, scale: 0.85 },
+          { opacity: 0.5, scale: 1.12, duration: 0.5, ease: "power2.out" },
+          16.02,
+        );
+        tl.to("#s4-glow", { opacity: 0, duration: 0.7, ease: "power2.in" }, 16.55);
+        tl.fromTo("#s4-spec", { scale: 1 }, { scale: 1.012, duration: 0.24, ease: "power2.out" }, 16.02);
+        tl.to("#s4-spec", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 16.28);
+
+        tl.to("#s4", { opacity: 0, duration: 0.35, ease: "power2.in" }, 17.15);
+
+        // ---------- SCENE 5 ----------
+        tl.fromTo("#s5-glow", { opacity: 0, scale: 0.9 }, { opacity: 0.85, scale: 1, duration: 1.1, ease: "power2.out" }, 17.3);
+        tl.fromTo("#s5-mark", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2.2)" }, 17.45);
+        tl.fromTo("#s5-word", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 17.7);
+        tl.fromTo("#s5-line", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 18.2);
+        tl.fromTo("#s5-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 19.0);
+
+        // beat-locked: 20.02s — logo payoff on the strong cue
+        tl.to("#s5-mark", { scale: 1.08, duration: 0.22, ease: "power2.out" }, 20.02);
+        tl.to("#s5-mark", { scale: 1, duration: 0.5, ease: "back.out(2)" }, 20.24);
+        tl.fromTo("#s5-glow", { opacity: 0.85 }, { opacity: 1, scale: 1.06, duration: 0.5, ease: "power2.out", immediateRender: false }, 20.02);
+        tl.to("#s5-glow", { opacity: 0.7, duration: 0.8, ease: "power2.inOut" }, 20.52);
+
+        // gentle end fade (holds, then eases out — does not end on pure black)
+        tl.to("#s5-outro", { opacity: 0, duration: 0.5, ease: "power2.in" }, 21.0);
+
+        // ---------- liveness driver: blinking carets ----------
+        var driver = { v: 0 };
+        var urlCaretOn = true;
+        var s3caret = q("#s3-caret");
+        var s1url = q("#s1-url");
+        var s1Caret = null;
+        // create an inline caret for the URL text (decorative)
+        s1Caret = document.createElement("span");
+        s1Caret.style.display = "inline-block";
+        s1Caret.style.width = "3px";
+        s1Caret.style.height = "26px";
+        s1Caret.style.marginLeft = "3px";
+        s1Caret.style.verticalAlign = "-5px";
+        s1Caret.style.background = "#22d3ee";
+        s1Caret.style.borderRadius = "2px";
+        s1url.parentNode.insertBefore(s1Caret, s1url.nextSibling);
+
+        tl.fromTo(
+          driver,
+          { v: 0 },
+          {
+            v: 21.5,
+            duration: 21.5,
+            ease: "none",
+            onUpdate: function () {
+              var t = tl.time();
+              var on = Math.floor(t / 0.5) % 2 === 0;
+              var op = on ? "1" : "0";
+              s1Caret.style.opacity = op;
+              if (s3caret) s3caret.style.opacity = op;
+            },
+          },
+          0,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines[compositionId] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+
+> nextn@0.1.0 dev
+> next dev -p 9002
+
+ ⚠ Attempted to load @next/swc-win32-x64-msvc, but an error occurred: \\?\D:\scapify\Scrapify\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node is not a valid Win32 application.
+\\?\D:\scapify\Scrapify\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node
+ ⚠ Attempted to load @next/swc-win32-x64-msvc, but an error occurred: \\?\D:\scapify\Scrapify\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node is not a valid Win32 application.
+\\?\D:\scapify\Scrapify\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node
+   ▲ Next.js 15.5.9
+   - Local:        http://localhost:9002
+   - Network:      http://192.168.31.199:9002
+
+ ✓ Starting...
+ ✓ Ready in 5.1s
+ ○ Compiling / ...
+ ⨯ ./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+Attempted import error: 'secondsToMilliseconds' is not exported from 'motion-utils' (imported as 'secondsToMilliseconds').
+
+Import trace for requested module:
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs
+./node_modules/framer-motion/dist/es/index.mjs
+./src/components/app-navbar.tsx
+ ⨯ ./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+Attempted import error: 'secondsToMilliseconds' is not exported from 'motion-utils' (imported as 'secondsToMilliseconds').
+
+Import trace for requested module:
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs
+./node_modules/framer-motion/dist/es/index.mjs
+./src/components/app-navbar.tsx
+ ⨯ ./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+Attempted import error: 'secondsToMilliseconds' is not exported from 'motion-utils' (imported as 'secondsToMilliseconds').
+
+Import trace for requested module:
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs
+./node_modules/framer-motion/dist/es/index.mjs
+./src/components/app-navbar.tsx
+ GET / 500 in 16697ms
+ GET / 500 in 40ms
+ ⨯ ./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+Attempted import error: 'secondsToMilliseconds' is not exported from 'motion-utils' (imported as 'secondsToMilliseconds').
+
+Import trace for requested module:
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+./node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs
+./node_modules/framer-motion/dist/es/index.mjs
+./src/components/app-navbar.tsx
+ GET / 500 in 21ms
+^C

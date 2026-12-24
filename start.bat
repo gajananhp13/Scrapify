@@ -57,11 +57,14 @@ if not exist ".env" (
     color 0A
 )
 
-:: ── Install dependencies ─────────────────────
+:: ── Install with allow-scripts so native deps (esbuild/sharp) build ──
+set "NPM_INSTALL=npm install --no-audit --no-fund --dangerously-allow-all-scripts --no-update-notifier"
+
+:: ── Install/repair dependencies ──────────────
 if not exist "node_modules" (
     echo  [INFO] node_modules not found. Installing dependencies...
     echo.
-    call npm install
+    call %NPM_INSTALL%
     if %ERRORLEVEL% NEQ 0 (
         color 0C
         echo.
@@ -73,8 +76,41 @@ if not exist "node_modules" (
     echo  [OK] Dependencies installed.
     echo.
 ) else (
-    echo  [OK] node_modules found. Skipping install.
+    echo  [OK] node_modules found. Skipping full install.
     echo.
+)
+
+:: ── Verify critical dependency files (guard against corrupted installs) ──
+if not exist "node_modules\@esbuild\win32-x64\esbuild.exe" goto verify-reinstall
+if not exist "node_modules\next\dist\next-devtools\userspace\app\app-dev-overlay-setup.js" goto verify-reinstall
+if not exist "node_modules\motion-utils\dist\es\time-conversion.mjs" goto verify-reinstall
+if not exist "node_modules\react-hook-form\dist\index.esm.mjs" goto verify-reinstall
+goto verify-ok
+
+:verify-reinstall
+echo  [WARN] Missing/corrupted dependency files detected. Reinstalling node_modules...
+echo.
+call npm ci --no-audit --no-fund --dangerously-allow-all-scripts --no-update-notifier
+if %ERRORLEVEL% NEQ 0 (
+    echo  [WARN] npm ci failed, retrying with npm install...
+    call %NPM_INSTALL%
+)
+if %ERRORLEVEL% NEQ 0 (
+    color 0C
+    echo.
+    echo  [ERROR] Dependency reinstall failed. Check the output above.
+    pause
+    exit /b 1
+)
+echo  [OK] Dependencies reinstalled.
+echo.
+
+:verify-ok
+
+:: ── Clear stale build cache (prevents dev-server 500s) ──
+if exist ".next" (
+    echo  [INFO] Clearing stale .next cache...
+    rmdir /s /q ".next"
 )
 
 :: ── Start dev server ─────────────────────────

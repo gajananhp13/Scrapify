@@ -15,6 +15,24 @@ function isValidUrl(string: string): boolean {
   }
 }
 
+// Hard cap on total AI time so scraping never hangs on slow/failed AI calls.
+// Runs asynchronously against whichever flow finishes first.
+const AI_TIMEOUT_MS = 10000;
+
+async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<undefined>(resolve => {
+        timer = setTimeout(() => resolve(undefined), ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
   const urlToScrape = searchParams.get('url');
@@ -64,18 +82,24 @@ export async function GET(request: NextRequest) {
 
 
     let summaryResult, classificationResult;
-    try {
-      summaryResult = await summarizeWebPage(summarizeInput);
-    } catch (aiError) {
-      console.error("Error in summarizeWebPage AI flow:", aiError);
-      // Continue without summary if AI fails
-    }
-    try {
-      classificationResult = await classifyContentType(classifyInput);
-    } catch (aiError) {
-      console.error("Error in classifyContentType AI flow:", aiError);
-      // Continue without classification if AI fails
-    }
+    // Run both AI flows concurrently and never block longer than AI_TIMEOUT_MS.
+    // Each flow rejects (invalid key, rate limit, etc.) are swallowed and logged.
+    [summaryResult, classificationResult] = await Promise.all([
+      withTimeout(
+        summarizeWebPage(summarizeInput).catch(aiError => {
+          console.error('Error in summarizeWebPage AI flow:', aiError);
+          return undefined;
+        }),
+        AI_TIMEOUT_MS
+      ),
+      withTimeout(
+        classifyContentType(classifyInput).catch(aiError => {
+          console.error('Error in classifyContentType AI flow:', aiError);
+          return undefined;
+        }),
+        AI_TIMEOUT_MS
+      ),
+    ]);
 
 
     const result: ScrapedData = {

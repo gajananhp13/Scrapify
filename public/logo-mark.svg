@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Scrapify">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C83FF"/><stop offset="1" stop-color="#3B30C4"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#sheen)"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+  <!-- eight legs spiralling into one core: a spider, a crawler, a web pulled to a point -->
+  <path d="M32 20.5L32 12.5L42.3 6.5M40.13 23.87L45.79 18.21L57.31 21.25M43.5 32L51.5 32L57.5 42.3M40.13 40.13L45.79 45.79L42.75 57.31M32 43.5L32 51.5L21.7 57.5M23.87 40.13L18.21 45.79L6.69 42.75M20.5 32L12.5 32L6.5 21.7M23.87 23.87L18.21 18.21L21.25 6.69" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="6.8" fill="#67E8F9"/>
+</svg>

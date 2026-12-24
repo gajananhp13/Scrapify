@@ -1,11 +1,14 @@
+import type { Metadata } from "next";
+import { LegalLayout } from "@/components/legal-layout";
+
+export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="container mx-auto py-12">
-      <h1 className="text-4xl md:text-5xl font-bold mb-8 font-headline text-primary">Privacy Policy</h1>
-      <div className="prose dark:prose-invert max-w-none lg:prose-lg">
-        <p className="lead">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-
+    <LegalLayout
+      title="Privacy Policy"
+      description="How Scrapify collects, uses and protects information when you use the service."
+    >
         <p>Welcome to Scrapify! Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our web scraping chatbot tool ("Service"). Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the Service.</p>
 
         <h2>1. Information We Collect</h2>
@@ -61,7 +64,6 @@ export default function PrivacyPolicyPage() {
 
         <h2>10. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:privacy@scrapify.example.com" className="text-primary hover:underline">privacy@scrapify.example.com</a> (Note: This is a placeholder email).</p>
-      </div>
-    </div>
+    </LegalLayout>
   );
 }

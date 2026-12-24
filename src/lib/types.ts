@@ -8,6 +8,38 @@ export interface ScrapedImage {
   alt?: string;
 }
 
+export interface ScrapedVideo {
+  src: string;
+  /** "file" = direct video file, "stream" = HLS/DASH manifest, "embed" = third-party player */
+  kind: 'file' | 'stream' | 'embed';
+  /** e.g. YouTube, Vimeo, or the file format (MP4) */
+  provider?: string;
+  poster?: string;
+  title?: string;
+}
+
+export interface ScrapedModel {
+  src: string;
+  /** "file" = direct 3D model file, "embed" = third-party viewer (Sketchfab, Matterport, ...) */
+  kind: 'file' | 'embed';
+  /** File format (GLB, OBJ, ...) or the embed provider (Sketchfab) */
+  format?: string;
+  /** iOS Quick Look file (usdz) offered alongside a glTF/GLB, when the page declares one */
+  iosSrc?: string;
+  poster?: string;
+  title?: string;
+  /** Details looked up from the host's public API (currently Sketchfab) */
+  info?: {
+    author?: string;
+    license?: string;
+    faces?: number;
+    vertices?: number;
+    /** false = the author has disabled downloads; there is no file to fetch */
+    downloadable?: boolean;
+    pageUrl?: string;
+  };
+}
+
 export interface ScrapedDataTable {
   id: string; // Unique ID for the table, e.g., "table-1"
   caption?: string;
@@ -34,6 +66,8 @@ export interface ScrapedData {
   paragraphs: string[];
   links: ScrapedLink[];
   images: ScrapedImage[];
+  videos?: ScrapedVideo[]; // optional: older history items predate video scraping
+  models?: ScrapedModel[]; // optional: older history items predate 3D model scraping
   tables: ScrapedDataTable[];
   jsonLd: any[]; // Array of parsed JSON-LD objects
   aiSummary?: string;

@@ -1,17 +1,15 @@
-// Summarizes web page content.
-
 'use server';
 
 /**
- * @fileOverview Summarizes web page content using AI.
+ * @fileOverview Summarizes web page content using AI (OpenRouter).
  *
  * - summarizeWebPage - A function that handles the web page summarization process.
  * - SummarizeWebPageInput - The input type for the summarizeWebPage function.
  * - SummarizeWebPageOutput - The return type for the summarizeWebPage function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { z } from 'zod';
+import { generateJson } from '@/ai/openrouter';
 
 const SummarizeWebPageInputSchema = z.object({
   title: z.string().describe('The title of the web page.'),
@@ -27,33 +25,22 @@ const SummarizeWebPageOutputSchema = z.object({
 });
 export type SummarizeWebPageOutput = z.infer<typeof SummarizeWebPageOutputSchema>;
 
-export async function summarizeWebPage(input: SummarizeWebPageInput): Promise<SummarizeWebPageOutput> {
-  return summarizeWebPageFlow(input);
+export async function summarizeWebPage(
+  input: SummarizeWebPageInput
+): Promise<SummarizeWebPageOutput> {
+  const prompt = `Create a concise summary of the web page content. The summary should be no more than 3 sentences.
+
+Title: ${input.title}
+Meta Description: ${input.metaDescription}
+Headings: ${input.headings}
+Paragraphs: ${input.paragraphs}
+JSON-LD: ${input.jsonld}
+
+Respond with JSON: { "summary": string }`;
+
+  return generateJson(SummarizeWebPageOutputSchema, prompt, {
+    system: 'You are an AI expert in summarizing web pages. Return only valid JSON.',
+    temperature: 0.3,
+    maxTokens: 500,
+  });
 }
-
-const prompt = ai.definePrompt({
-  name: 'summarizeWebPagePrompt',
-  input: {schema: SummarizeWebPageInputSchema},
-  output: {schema: SummarizeWebPageOutputSchema},
-  prompt: `You are an AI expert in summarizing web pages.  Create a concise summary of the web page content. The summary should be no more than 3 sentences.
-
-Consider the following information when summarizing:
-
-Title: {{{title}}}
-Meta Description: {{{metaDescription}}}
-Headings: {{{headings}}}
-Paragraphs: {{{paragraphs}}}
-JSON-LD: {{{jsonld}}}`,
-});
-
-const summarizeWebPageFlow = ai.defineFlow(
-  {
-    name: 'summarizeWebPageFlow',
-    inputSchema: SummarizeWebPageInputSchema,
-    outputSchema: SummarizeWebPageOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
-  }
-);

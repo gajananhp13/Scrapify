@@ -47,3 +47,4 @@ firestore-debug.log
 
 # local stats storage
 .stats/
+.env.local

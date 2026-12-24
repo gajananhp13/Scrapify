@@ -1,0 +1,1 @@
+Paste an API docs page or an OpenAPI/Swagger URL. Scrapify reads it and hands back every endpoint — plus a typed TypeScript client and an OpenAPI 3.0 spec. Now it does APIs, not just pages.

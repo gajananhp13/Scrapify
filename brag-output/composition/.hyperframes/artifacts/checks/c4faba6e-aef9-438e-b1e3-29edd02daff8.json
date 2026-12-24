@@ -1,0 +1,1060 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 498 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <div id=\"s1-copy\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s2\"> is a timeline element that contains nested <div id=\"s2-copy\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3\"> is a timeline element that contains nested <div id=\"s3-copy\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <div id=\"s4-copy\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <div id=\"s5-glow\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "D:\\scapify\\Scrapify\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-scrape\" is 0.01s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row1\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row2\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row3\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row4\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row5\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-row6\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-ts-tab\" is 0.05s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.05s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-api-tab\" is 0.05s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.05s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-ts\" is 0.19s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-api\" is 0.13s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.13s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 18,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 5.972,
+        "selector": "#s2-app > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 361,
+          "top": 365,
+          "right": 1559,
+          "bottom": 1164,
+          "width": 1198,
+          "height": 799
+        },
+        "containerSelector": "#s2-app",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 360,
+          "top": 300,
+          "right": 1560,
+          "bottom": 940,
+          "width": 1200,
+          "height": 640
+        },
+        "overflow": {
+          "bottom": 224
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 361,
+          "y": 365,
+          "width": 1198,
+          "height": 799
+        },
+        "firstSeen": 5.972,
+        "lastSeen": 8.361,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5.972,
+          8.361
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 435,
+          "top": 317,
+          "right": 527.69,
+          "bottom": 348,
+          "width": 92.69,
+          "height": 31
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "S Scrapify",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 435,
+          "y": 317,
+          "width": 92.69,
+          "height": 31
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 400.22,
+          "top": 319,
+          "right": 411.78,
+          "bottom": 346,
+          "width": 11.56,
+          "height": 27
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "S",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 400.22,
+          "y": 319,
+          "width": 11.56,
+          "height": 27
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1197.42,
+          "top": 322.5,
+          "right": 1242.61,
+          "bottom": 342.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "text": "Home",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1197.42,
+          "y": 322.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1272.61,
+          "top": 322.5,
+          "right": 1332.86,
+          "bottom": 342.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "text": "Scraper",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1272.61,
+          "y": 322.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1362.86,
+          "top": 322.5,
+          "right": 1445.84,
+          "bottom": 342.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "text": "API Routes",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1362.86,
+          "y": 322.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.875,
+        "selector": "#s1-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1475.84,
+          "top": 322.5,
+          "right": 1531,
+          "bottom": 342.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "containerSelector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "text": "History",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1475.84,
+          "y": 322.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "firstSeen": 3.875,
+        "lastSeen": 3.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 435,
+          "top": 317,
+          "right": 527.69,
+          "bottom": 348,
+          "width": 92.69,
+          "height": 31
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "S Scrapify",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 435,
+          "y": 317,
+          "width": 92.69,
+          "height": 31
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 400.22,
+          "top": 319,
+          "right": 411.78,
+          "bottom": 346,
+          "width": 11.56,
+          "height": 27
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "S",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 400.22,
+          "y": 319,
+          "width": 11.56,
+          "height": 27
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1197.42,
+          "top": 322.5,
+          "right": 1242.61,
+          "bottom": 342.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "text": "Home",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1197.42,
+          "y": 322.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1272.61,
+          "top": 322.5,
+          "right": 1332.86,
+          "bottom": 342.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "text": "Scraper",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1272.61,
+          "y": 322.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1362.86,
+          "top": 322.5,
+          "right": 1445.84,
+          "bottom": 342.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "text": "API Routes",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1362.86,
+          "y": 322.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.375,
+        "selector": "#s2-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1475.84,
+          "top": 322.5,
+          "right": 1531,
+          "bottom": 342.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "containerSelector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "text": "History",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1475.84,
+          "y": 322.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "firstSeen": 9.375,
+        "lastSeen": 9.375,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.375
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 435,
+          "top": 317,
+          "right": 527.69,
+          "bottom": 348,
+          "width": 92.69,
+          "height": 31
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "S Scrapify",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 435,
+          "y": 317,
+          "width": 92.69,
+          "height": 31
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 400.22,
+          "top": 319,
+          "right": 411.78,
+          "bottom": 346,
+          "width": 11.56,
+          "height": 27
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "S",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 400.22,
+          "y": 319,
+          "width": 11.56,
+          "height": 27
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1197.42,
+          "top": 322.5,
+          "right": 1242.61,
+          "bottom": 342.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "text": "Home",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1197.42,
+          "y": 322.5,
+          "width": 45.19,
+          "height": 20
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1272.61,
+          "top": 322.5,
+          "right": 1332.86,
+          "bottom": 342.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "text": "Scraper",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1272.61,
+          "y": 322.5,
+          "width": 60.25,
+          "height": 20
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1362.86,
+          "top": 322.5,
+          "right": 1445.84,
+          "bottom": 342.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "text": "API Routes",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1362.86,
+          "y": 322.5,
+          "width": 82.98,
+          "height": 20
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.875,
+        "selector": "#s3-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1475.84,
+          "top": 322.5,
+          "right": 1531,
+          "bottom": 342.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "containerSelector": "#s4-app > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "text": "History",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1475.84,
+          "y": 322.5,
+          "width": 55.16,
+          "height": 20
+        },
+        "firstSeen": 13.875,
+        "lastSeen": 13.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.875
+        ]
+      }
+    ],
+    "duration": 21.5,
+    "samples": [
+      1.194,
+      3.583,
+      5.972,
+      8.361,
+      10.75,
+      13.139,
+      15.528,
+      17.917,
+      20.306
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.194,
+      5.972,
+      10.75,
+      15.528,
+      20.306
+    ],
+    "checked": 96,
+    "passed": 96
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes\\artifacts\\snapshots\\6911b57b-9a87-4db9-83cc-de7db8abc49b\\frame-00-at-1.2s.png",
+      ".hyperframes\\artifacts\\snapshots\\6911b57b-9a87-4db9-83cc-de7db8abc49b\\frame-01-at-6.0s.png",
+      ".hyperframes\\artifacts\\snapshots\\6911b57b-9a87-4db9-83cc-de7db8abc49b\\frame-02-at-10.8s.png",
+      ".hyperframes\\artifacts\\snapshots\\6911b57b-9a87-4db9-83cc-de7db8abc49b\\frame-03-at-15.5s.png",
+      ".hyperframes\\artifacts\\snapshots\\6911b57b-9a87-4db9-83cc-de7db8abc49b\\frame-04-at-20.3s.png"
+    ],
+    "times": [
+      1.194,
+      5.972,
+      10.75,
+      15.528,
+      20.306
+    ],
+    "findingFiles": []
+  }
+}

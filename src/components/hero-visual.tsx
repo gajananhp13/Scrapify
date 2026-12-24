@@ -1,339 +1,232 @@
 "use client";
 
-import { Globe, Brain, FileJson, Zap, Shield, CheckCircle2, ArrowRight, Sparkles, Code2, Database, Link as LinkIcon } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { Lock, ShieldCheck, Sparkles, Braces, ScanLine } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
-  return mounted;
-}
+/* ─────────────────────────────────────────────────────────────
+   X-RAY SCANNER
+   Two copies of the same fake web page are stacked: the rendered
+   page underneath, and an "x-ray" copy (the data Scrapify extracts)
+   on top. A scan beam sweeps across and reveals the x-ray layer
+   through a clip-path, so you literally watch a page turn into data.
+───────────────────────────────────────────────────────────── */
 
-/* ── Typing animation for the URL bar ───────── */
-function TypingText({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [displayed, setDisplayed] = useState("");
-  const [started, setStarted] = useState(false);
+const CYAN = "hsl(var(--cyan))";
+const SWEEP = { duration: 3.4, ease: [0.65, 0, 0.35, 1] as const, repeat: Infinity, repeatType: "mirror" as const, repeatDelay: 0.5 };
 
-  useEffect(() => {
-    const startTimer = setTimeout(() => setStarted(true), delay * 1000);
-    return () => clearTimeout(startTimer);
-  }, [delay]);
-
-  useEffect(() => {
-    if (!started) return;
-    setDisplayed("");
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayed(text.slice(0, i + 1));
-      i++;
-      if (i >= text.length) clearInterval(interval);
-    }, 40);
-    return () => clearInterval(interval);
-  }, [started, text]);
-
-  return (
-    <span>
-      {displayed}
-      {displayed.length < text.length && started && (
-        <span className="inline-block w-0.5 h-3.5 bg-primary ml-0.5 animate-pulse align-middle" />
-      )}
-    </span>
-  );
-}
-
-/* ── Animated data row ───────────────────────── */
-function DataRow({
-  label,
-  value,
-  color,
-  delay,
-  wide = false,
-}: {
-  label: string;
-  value: string;
-  color: string;
-  delay: number;
-  wide?: boolean;
-}) {
-  const rm = useReducedMotion();
-  return (
-    <motion.div
-      className="flex items-start gap-3 py-2.5 border-b border-white/5 last:border-0"
-      initial={rm ? {} : { opacity: 0, x: -12 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div
-        className="w-1 h-4 rounded-full mt-0.5 shrink-0"
-        style={{ background: color, boxShadow: `0 0 8px ${color}` }}
-      />
-      <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-medium uppercase tracking-wider mb-0.5" style={{ color: `${color}99` }}>
-          {label}
-        </p>
-        <p className={`text-xs font-semibold text-white/90 truncate ${wide ? "max-w-full" : "max-w-[140px]"}`}>
-          {value}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ── Floating badge ──────────────────────────── */
-function FloatingBadge({
-  icon: Icon,
-  label,
-  value,
-  color,
-  className = "",
-  delay = 0,
-}: {
-  icon: React.ElementType;
-  label: string;
-  value: string;
-  color: string;
+type BlockProps = {
+  xray?: boolean;
+  tag: string;
+  info?: string;
   className?: string;
-  delay?: number;
-}) {
-  const rm = useReducedMotion();
+  children?: React.ReactNode;
+};
+
+/** One region of the fake page. Same box in both layers so they line up exactly. */
+function Block({ xray, tag, info, className, children }: BlockProps) {
+  if (!xray) return <div className={cn("relative overflow-hidden", className)}>{children}</div>;
   return (
-    <motion.div
-      className={`absolute flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border backdrop-blur-xl ${className}`}
-      style={{
-        background: "linear-gradient(135deg, hsl(var(--card)/0.92), hsl(var(--card)/0.7))",
-        borderColor: `${color}30`,
-        boxShadow: `0 8px 32px hsl(226 32% 5%/0.5), 0 0 0 1px ${color}15`,
-      }}
-      initial={rm ? {} : { opacity: 0, scale: 0.85, y: 10 }}
-      animate={rm ? {} : {
-        opacity: 1,
-        scale: 1,
-        y: [0, -5, 0],
-      }}
-      transition={{
-        opacity: { duration: 0.5, delay },
-        scale: { duration: 0.5, delay },
-        y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: delay + 0.5 },
-      }}
+    <div
+      className={cn("relative overflow-hidden rounded-md border border-dashed", className)}
+      style={{ borderColor: "hsl(var(--cyan) / 0.55)", background: "hsl(var(--cyan) / 0.06)" }}
     >
-      <div
-        className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0"
-        style={{ background: `${color}20`, border: `1px solid ${color}30` }}
-      >
-        <Icon className="w-3.5 h-3.5" style={{ color }} />
+      <div className="absolute inset-0 flex items-start justify-between gap-2 p-1.5 font-mono text-[10px] leading-none">
+        <span style={{ color: CYAN }}>&lt;{tag}&gt;</span>
+        {info && <span className="truncate text-white/55">{info}</span>}
       </div>
-      <div>
-        <p className="text-[9px] font-semibold uppercase tracking-widest text-white/40">{label}</p>
-        <p className="text-xs font-bold text-white/90">{value}</p>
-      </div>
-    </motion.div>
+    </div>
   );
 }
 
-/* ── Main Export ─────────────────────────────── */
-export function HeroVisual() {
-  const mounted = useMounted();
-  const rm = useReducedMotion();
-
-  if (!mounted) {
-    return (
-      <div className="w-full max-w-lg h-96 flex items-center justify-center">
-        <div className="w-24 h-24 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center animate-pulse">
-          <Brain className="w-10 h-10 text-primary/50" />
-        </div>
-      </div>
-    );
-  }
-
+function FakeSite({ xray = false }: { xray?: boolean }) {
   return (
-    <div className="relative w-full max-w-[480px] mx-auto select-none" style={{ minHeight: 420 }}>
-
-      {/* ── Ambient glow ── */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 40%, hsl(var(--primary)/0.12), transparent 70%)",
-          filter: "blur(20px)",
-        }}
-      />
-
-      {/* ── Main card ── */}
-      <motion.div
-        className="relative rounded-3xl border overflow-hidden"
-        style={{
-          background: "linear-gradient(150deg, hsl(var(--card)/0.85) 0%, hsl(226 32% 8%/0.9) 100%)",
-          backdropFilter: "blur(24px)",
-          borderColor: "hsl(var(--border)/0.6)",
-          boxShadow:
-            "0 32px 80px -12px hsl(226 32% 5%/0.7), 0 0 0 1px hsl(210 40% 98%/0.04), inset 0 1px 0 hsl(210 40% 98%/0.06)",
-        }}
-        initial={rm ? {} : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {/* Title bar */}
-        <div
-          className="flex items-center gap-2 px-4 py-3 border-b"
-          style={{
-            borderColor: "hsl(var(--border)/0.4)",
-            background: "hsl(210 40% 98%/0.02)",
-          }}
-        >
-          <div className="flex gap-1.5">
-            {["hsl(0,72%,55%)", "hsl(38,92%,50%)", "hsl(142,71%,45%)"].map((c, i) => (
-              <div key={i} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
+    <div className="flex h-full flex-col gap-3 p-4">
+      <Block xray={xray} tag="nav" info="4 links" className="h-7 shrink-0">
+        <div className="flex h-full items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="h-4 w-4 rounded-full bg-gradient-to-br from-amber-500 to-rose-500" />
+            <span className="text-[11px] font-semibold text-foreground">Ember Roasters</span>
+          </div>
+          <div className="flex gap-2">
+            {[10, 12, 9].map((w, i) => (
+              <span key={i} className="h-1.5 rounded-full bg-muted-foreground/25" style={{ width: w * 3 }} />
             ))}
           </div>
-          <div
-            className="flex-1 flex items-center gap-2 mx-3 px-3 py-1.5 rounded-lg text-xs font-mono"
-            style={{
-              background: "hsl(210 40% 98%/0.04)",
-              border: "1px solid hsl(210 40% 98%/0.08)",
-              color: "hsl(210 40% 98%/0.45)",
-            }}
-          >
-            <Globe className="w-3 h-3 shrink-0" />
-            <TypingText text="https://news.ycombinator.com" delay={0.8} />
-          </div>
-          <motion.div
-            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white shrink-0"
-            style={{
-              background: "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--violet)/0.9))",
-              boxShadow: "0 2px 12px hsl(var(--primary)/0.4)",
-            }}
-            initial={rm ? {} : { opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 2.5, duration: 0.4 }}
-          >
-            Scrape
-          </motion.div>
         </div>
+      </Block>
 
-        {/* Body */}
-        <div className="p-5 space-y-3">
-          {/* Processing indicator */}
-          <motion.div
-            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl"
-            style={{
-              background: "hsl(var(--primary)/0.08)",
-              border: "1px solid hsl(var(--primary)/0.15)",
-            }}
-            initial={rm ? {} : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 3, duration: 0.4 }}
-          >
-            <motion.div
-              className="w-1.5 h-1.5 rounded-full shrink-0"
-              style={{ background: "hsl(var(--emerald))" }}
-              animate={{ scale: [1, 1.6, 1], opacity: [1, 0.4, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            />
-            <span className="text-xs font-semibold" style={{ color: "hsl(var(--primary))" }}>
-              AI extraction complete — 147ms
-            </span>
-            <Sparkles className="w-3 h-3 ml-auto shrink-0" style={{ color: "hsl(var(--primary))" }} />
-          </motion.div>
-
-          {/* Data rows */}
-          <div
-            className="rounded-2xl overflow-hidden"
-            style={{
-              background: "hsl(226 32% 5%/0.6)",
-              border: "1px solid hsl(210 40% 98%/0.06)",
-            }}
-          >
-            <div className="px-4 pt-3 pb-1">
-              <DataRow
-                label="Page Title"
-                value="Hacker News — Top Stories"
-                color="hsl(191,97%,55%)"
-                delay={3.3}
-                wide
-              />
-              <DataRow
-                label="AI Summary"
-                value="Tech news aggregator with community voting..."
-                color="hsl(217,91%,60%)"
-                delay={3.6}
-                wide
-              />
-              <DataRow
-                label="Content Type"
-                value="News / Community"
-                color="hsl(258,90%,66%)"
-                delay={3.9}
-              />
-              <DataRow
-                label="Links extracted"
-                value="83 unique URLs"
-                color="hsl(158,64%,52%)"
-                delay={4.2}
-              />
-            </div>
-
-            {/* Export row */}
-            <motion.div
-              className="flex items-center gap-2 px-4 py-3 mt-1"
-              style={{ borderTop: "1px solid hsl(210 40% 98%/0.06)" }}
-              initial={rm ? {} : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 4.6, duration: 0.4 }}
-            >
-              {[
-                { icon: FileJson, label: "JSON", color: "hsl(43,96%,56%)" },
-                { icon: Database, label: "CSV", color: "hsl(158,64%,52%)" },
-                { icon: LinkIcon, label: "Links", color: "hsl(191,97%,55%)" },
-              ].map(({ icon: Icon, label, color }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-default"
-                  style={{
-                    background: `${color}12`,
-                    border: `1px solid ${color}25`,
-                    color,
-                  }}
-                >
-                  <Icon className="w-3 h-3" />
-                  {label}
-                </div>
-              ))}
-              <div className="flex items-center gap-1 ml-auto text-xs font-semibold" style={{ color: "hsl(var(--primary))" }}>
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Ready</span>
-              </div>
-            </motion.div>
-          </div>
+      <Block xray={xray} tag="img" info="1600×900 · hero.webp" className="h-28 shrink-0 rounded-md">
+        <div className="h-full w-full rounded-md bg-[radial-gradient(circle_at_30%_40%,#f59e0b_0%,#b45309_35%,#451a03_80%)]">
+          <div className="absolute bottom-3 left-3 h-10 w-10 rounded-full bg-amber-200/30 blur-sm" />
+          <div className="absolute right-6 top-4 h-16 w-16 rounded-full bg-orange-300/20 blur-md" />
         </div>
-      </motion.div>
+      </Block>
 
-      {/* ── Floating badges ── */}
-      <FloatingBadge
-        icon={Zap}
-        label="Speed"
-        value="147 ms"
-        color="hsl(43,96%,56%)"
-        className="-left-8 top-16"
-        delay={5}
-      />
-      <FloatingBadge
-        icon={Shield}
-        label="Privacy"
-        value="No storage"
-        color="hsl(158,64%,52%)"
-        className="-right-6 top-20"
-        delay={5.3}
-      />
-      <FloatingBadge
-        icon={Brain}
-        label="AI Model"
-        value="Genkit AI"
-        color="hsl(258,90%,66%)"
-        className="-right-8 bottom-20"
-        delay={5.6}
-      />
+      <Block xray={xray} tag="h1" info={'"Small-batch, roasted Tuesdays"'} className="h-7 shrink-0">
+        <p className="truncate text-[15px] font-semibold tracking-tight text-foreground">
+          Small-batch, roasted Tuesdays
+        </p>
+      </Block>
+
+      <Block xray={xray} tag="p" info="×3 · 212 words" className="h-11 shrink-0">
+        <div className="space-y-1.5 pt-0.5">
+          {["100%", "94%", "62%"].map((w) => (
+            <span key={w} className="block h-1.5 rounded-full bg-muted-foreground/20" style={{ width: w }} />
+          ))}
+        </div>
+      </Block>
+
+      <div className="grid min-h-0 flex-1 grid-cols-5 gap-3">
+        <Block xray={xray} tag="table" info="4×3" className="col-span-3">
+          <div className="grid h-full grid-cols-3 grid-rows-4 overflow-hidden rounded-md border">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "border-b border-r last:border-r-0 [&:nth-child(3n)]:border-r-0",
+                  i < 3 ? "bg-muted" : "bg-card"
+                )}
+              />
+            ))}
+          </div>
+        </Block>
+        <Block xray={xray} tag="a" info="×83" className="col-span-2">
+          <div className="flex h-full flex-col justify-center gap-2">
+            {["Shop beans", "Subscriptions", "Brew guides"].map((t) => (
+              <span key={t} className="truncate text-[11px] font-medium text-primary underline decoration-primary/30 underline-offset-2">
+                {t}
+              </span>
+            ))}
+          </div>
+        </Block>
+      </div>
     </div>
+  );
+}
+
+function Callout({
+  className, delay, icon: Icon, label, value, tone = "primary",
+}: {
+  className: string; delay: number; icon: React.ElementType; label: string; value: string; tone?: "primary" | "emerald" | "violet";
+}) {
+  const rm = useReducedMotion();
+  return (
+    <motion.div
+      initial={rm ? false : { opacity: 0, scale: 0.9 }}
+      animate={rm ? { opacity: 1 } : { opacity: 1, scale: 1, y: [0, -6, 0] }}
+      transition={{
+        opacity: { delay, duration: 0.4 },
+        scale: { delay, duration: 0.4 },
+        y: { delay: delay + 0.4, duration: 5 + delay, repeat: Infinity, ease: "easeInOut" },
+      }}
+      className={cn(
+        "absolute z-20 hidden items-center gap-2.5 rounded-lg border bg-card/95 px-3 py-2 shadow-[0_12px_30px_-12px_hsl(var(--shadow-color)/0.35)] backdrop-blur lg:flex",
+        className
+      )}
+    >
+      <span
+        className="flex h-7 w-7 items-center justify-center rounded-md"
+        style={{ background: `hsl(var(--${tone}) / 0.12)`, color: `hsl(var(--${tone}))` }}
+      >
+        <Icon className="h-3.5 w-3.5" />
+      </span>
+      <div className="leading-tight">
+        <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+        <div className="text-xs font-semibold text-foreground">{value}</div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function HeroVisual() {
+  const rm = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={rm ? false : { opacity: 0, y: 24, rotate: 1.5 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
+      transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-[520px] select-none text-left"
+      aria-hidden="true"
+    >
+      {/* glow */}
+      <div
+        className="pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] opacity-70 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, hsl(var(--cyan) / 0.25), hsl(var(--primary) / 0.12), transparent)" }}
+      />
+
+      <Callout className="-top-7 left-6" delay={0.9} icon={Sparkles} label="aiContentType" value="E-commerce · Coffee" />
+      <Callout className="-right-4 top-[44%]" delay={1.1} icon={Braces} label="JSON-LD" value="Organization, Product" tone="violet" />
+      <Callout className="-left-12 top-[40%]" delay={1.3} icon={ShieldCheck} label="Security scan" value="0 risky scripts · clean" tone="emerald" />
+
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_40px_100px_-30px_hsl(var(--shadow-color)/0.35)] dark:shadow-[0_40px_100px_-30px_hsl(0_0%_0%/0.8)]">
+        {/* chrome */}
+        <div className="flex items-center gap-3 border-b bg-muted/40 px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/25" />
+          </div>
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+            <Lock className="h-3 w-3 shrink-0" />
+            <span className="truncate">ember-roasters.example/shop</span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider"
+            style={{ color: CYAN, background: "hsl(var(--cyan) / 0.1)" }}>
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: CYAN }} />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: CYAN }} />
+            </span>
+            x-ray
+          </span>
+        </div>
+
+        {/* stage */}
+        <div className="relative h-[360px]">
+          {/* rendered page */}
+          <div className="absolute inset-0 bg-card">
+            <FakeSite />
+          </div>
+
+          {/* extracted-data layer, revealed by the beam */}
+          <motion.div
+            className="absolute inset-0 bg-[hsl(var(--code-bg))]"
+            initial={{ clipPath: rm ? "inset(0 48% 0 0)" : "inset(0 100% 0 0)" }}
+            animate={rm ? undefined : { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }}
+            transition={SWEEP}
+          >
+            <div
+              className="pointer-events-none absolute inset-0 opacity-40"
+              style={{
+                backgroundImage: "linear-gradient(hsl(var(--cyan) / 0.08) 1px, transparent 1px)",
+                backgroundSize: "100% 4px",
+              }}
+            />
+            <FakeSite xray />
+          </motion.div>
+
+          {/* beam */}
+          <motion.div
+            className="pointer-events-none absolute inset-y-0 z-10 w-0"
+            initial={{ left: rm ? "52%" : "0%" }}
+            animate={rm ? undefined : { left: ["0%", "100%"] }}
+            transition={SWEEP}
+          >
+            <div className="absolute inset-y-0 -left-20 w-20" style={{ background: "linear-gradient(to right, transparent, hsl(var(--cyan) / 0.22))" }} />
+            <div className="absolute inset-y-0 -left-px w-[2px]" style={{ background: CYAN, boxShadow: `0 0 18px 2px hsl(var(--cyan) / 0.8)` }} />
+            <div className="absolute left-0 top-3 -translate-x-1/2 rounded-sm px-1 py-0.5" style={{ background: CYAN }}>
+              <ScanLine className="h-3 w-3 text-black/80" />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* status bar */}
+        <div className="flex items-center justify-between gap-3 border-t bg-[hsl(var(--code-bg))] px-4 py-2 font-mono text-[10.5px] text-white/50">
+          <span><span className="text-emerald-400">200</span> · 147 ms · 7 data types</span>
+          <span className="hidden sm:inline">→ json · csv · xlsx · md</span>
+        </div>
+      </div>
+    </motion.div>
   );
 }

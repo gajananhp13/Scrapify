@@ -1,11 +1,14 @@
- 
+import type { Metadata } from "next";
+import { LegalLayout } from "@/components/legal-layout";
+
+export const metadata: Metadata = { title: "Terms of Service" };
+
 export default function TermsOfServicePage() {
   return (
-    <div className="container mx-auto py-12">
-      <h1 className="text-4xl md:text-5xl font-bold mb-8 font-headline text-primary">Terms of Service</h1>
-      <div className="prose dark:prose-invert max-w-none lg:prose-lg">
-        <p className="lead">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-
+    <LegalLayout
+      title="Terms of Service"
+      description="The rules for using Scrapify, including acceptable use and your responsibilities when scraping."
+    >
         <p>Please read these Terms of Service ("Terms", "Terms of Service") carefully before using the Scrapify web scraping chatbot tool (the "Service") operated by Scrapify ("us", "we", or "our").</p>
 
         <p>Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users, and others who access or use the Service. By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.</p>
@@ -58,7 +61,6 @@ export default function TermsOfServicePage() {
 
         <h2>11. Contact Us</h2>
         <p>If you have any questions about these Terms, please contact us at: <a href="mailto:terms@scrapify.example.com" className="text-primary hover:underline">terms@scrapify.example.com</a> (Note: This is a placeholder email).</p>
-      </div>
-    </div>
+    </LegalLayout>
   );
 }

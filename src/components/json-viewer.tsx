@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronRight, ChevronDown, Copy, Check } from "lucide-react";
+import { ChevronRight, ChevronDown, Copy, Check, FileJson } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 /* ── Token colours ────────────────────────────── */
@@ -28,8 +28,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all duration-200 hover:bg-white/8"
-      style={{ color: copied ? "hsl(var(--emerald))" : "hsl(var(--muted-foreground))" }}
+      className={`flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors hover:bg-white/10 ${copied ? "text-emerald-300" : "text-white/60 hover:text-white"}`}
       title="Copy JSON"
     >
       {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -91,10 +90,7 @@ const JsonNode: React.FC<{
         </button>
 
         {open && (
-          <div
-            className="border-l ml-3 pl-3"
-            style={{ borderColor: "hsl(var(--border)/0.4)" }}
-          >
+          <div className="ml-3 border-l border-white/10 pl-3">
             {Object.entries(value).map(([k, v]) => (
               <JsonNode key={k} nodeKey={k} value={v} level={level + 1} defaultExpanded={level < 1} />
             ))}
@@ -134,30 +130,12 @@ export const JsonViewer: React.FC<JsonViewerProps> = ({
   const jsonString = JSON.stringify(data, null, 2);
 
   return (
-    <div
-      className="rounded-2xl border overflow-hidden"
-      style={{
-        background: "hsl(226 32% 5%)",
-        borderColor: "hsl(var(--border)/0.4)",
-        boxShadow: "0 4px 20px -4px hsl(226 32% 5%/0.5)",
-      }}
-    >
+    <div className="overflow-hidden rounded-lg border border-[hsl(var(--code-border))] bg-[hsl(var(--code-bg))]">
       {/* Header */}
-      <div
-        className="flex items-center justify-between px-4 py-2.5 border-b"
-        style={{ borderColor: "hsl(var(--border)/0.3)", background: "hsl(210 40% 98%/0.03)" }}
-      >
-        <div className="flex items-center gap-2">
-          {/* Traffic lights */}
-          {["hsl(0,72%,60%)", "hsl(38,92%,50%)", "hsl(142,71%,45%)"].map((c, i) => (
-            <div key={i} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
-          ))}
-          <span
-            className="ml-2 text-xs font-mono"
-            style={{ color: "hsl(210 40% 98%/0.35)" }}
-          >
-            {title}
-          </span>
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+        <div className="flex min-w-0 items-center gap-2 text-xs text-white/55">
+          <FileJson className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate font-mono">{title}</span>
         </div>
         <CopyButton text={jsonString} />
       </div>

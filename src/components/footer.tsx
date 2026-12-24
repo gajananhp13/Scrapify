@@ -1,167 +1,88 @@
-"use client";
-
 import Link from "next/link";
-import { Bot, Github, Twitter, Linkedin, ArrowUpRight, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { Github } from "lucide-react";
+import { Logo } from "./logo";
 
-const NAV_LINKS = [
-  { href: "/",       label: "Home"         },
-  { href: "/chat",   label: "Scraper"      },
-  { href: "/history",label: "History"      },
-];
-
-const LEGAL_LINKS = [
-  { href: "/privacy-policy",  label: "Privacy Policy"  },
-  { href: "/terms-of-service",label: "Terms of Service"},
-];
-
-const SOCIAL_LINKS = [
-  { href: "https://github.com",   icon: Github,   label: "GitHub"   },
-  { href: "https://twitter.com",  icon: Twitter,  label: "Twitter"  },
-  { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { href: "/chat", label: "Web Scraper" },
+      { href: "/chat", label: "Markdown export" },
+      { href: "/api-routes", label: "API Routes" },
+      { href: "/history", label: "History" },
+    ],
+  },
+  {
+    title: "Exports",
+    links: [
+      { href: "/chat", label: "JSON & CSV" },
+      { href: "/chat", label: "Excel tables" },
+      { href: "/chat", label: "Image ZIP" },
+      { href: "/api-routes", label: "OpenAPI & TypeScript" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms-of-service", label: "Terms of Service" },
+    ],
+  },
 ];
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className="relative border-t overflow-hidden"
-      style={{ borderColor: "hsl(var(--border)/0.5)" }}
-    >
-      {/* Background */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background: "linear-gradient(to top, hsl(var(--card)/0.6), transparent)",
-          backdropFilter: "blur(12px)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-40 -z-10 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse, hsl(var(--primary)/0.06), transparent 70%)",
-          filter: "blur(40px)",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="container mx-auto max-w-6xl px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 mb-10">
-
-          {/* Brand column */}
-          <div className="md:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
-              <div
-                className="w-8 h-8 rounded-xl flex items-center justify-center"
-                style={{
-                  background: "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--violet)/0.9) 100%)",
-                  boxShadow: "0 2px 12px hsl(var(--primary)/0.35)",
-                }}
-              >
-                <Bot className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-display font-bold text-base text-foreground group-hover:text-primary transition-colors">
-                Scrapify
-              </span>
+    <footer className="border-t bg-surface">
+      <div className="content-container py-14">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-5">
+            <Link href="/" className="inline-flex rounded-md" aria-label="Scrapify home">
+              <Logo />
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Intelligent web scraping powered by AI. Extract, summarize, and export structured data
-              from any public URL — instantly.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Structured data, clean Markdown and API maps from any public web page. Your history stays in
+              your browser.
             </p>
-
-            {/* Feature pills */}
-            <div className="flex flex-wrap gap-2 mt-5">
-              {["AI Summaries", "JSON Export", "No signup"].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2.5 py-1 rounded-lg border"
-                  style={{
-                    background: "hsl(var(--muted)/0.5)",
-                    borderColor: "hsl(var(--border)/0.5)",
-                    color: "hsl(var(--muted-foreground))",
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" />
+              No account required · history stored locally
             </div>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <p className="label-sm mb-4">Navigation</p>
-            <ul className="space-y-2.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center gap-1 group"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0 group-hover:opacity-60 group-hover:-translate-y-0.5 transition-all" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <p className="label-sm mb-4">Connect</p>
-            <div className="flex gap-2 mb-6">
-              {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center border text-muted-foreground hover:text-foreground transition-colors"
-                  style={{ borderColor: "hsl(var(--border)/0.6)", background: "hsl(var(--muted)/0.3)" }}
-                  whileHover={{ scale: 1.08, y: -1 }}
-                  whileTap={{ scale: 0.94 }}
-                >
-                  <Icon className="w-4 h-4" />
-                </motion.a>
-              ))}
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="md:col-span-2">
+              <p className="text-sm font-medium text-foreground">{col.title}</p>
+              <ul className="mt-4 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Link href="/chat">
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-                style={{
-                  background: "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--violet)/0.9) 100%)",
-                  boxShadow: "0 2px 16px hsl(var(--primary)/0.3)",
-                }}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Try Scrapify
-              </motion.div>
-            </Link>
-          </div>
+          ))}
         </div>
 
-        {/* Divider */}
-        <div className="divider-gradient mb-6" />
-
-        {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
-            © {year} Scrapify. Built with Next.js, Genkit AI &amp; Cheerio.
+            © {year} Scrapify. Built with Next.js, Cheerio and Genkit.
           </p>
-          <div className="flex items-center gap-5">
-            {LEGAL_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <Github className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </footer>
