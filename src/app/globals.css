@@ -313,3 +313,14 @@
 .progress-bar-indeterminate {
   animation: progress-indeterminate 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
+
+/* Brand gradient text (violet → primary → teal, from the logo) */
+@layer utilities {
+  .text-gradient-brand {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(100deg, #7c3aed 0%, hsl(var(--primary)) 45%, #0d9488 100%);
+  }
+  .dark .text-gradient-brand {
+    background-image: linear-gradient(100deg, #a855f7 0%, hsl(var(--primary)) 45%, #2dd4bf 100%);
+  }
+}

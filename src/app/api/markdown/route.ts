@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchAndExtractMarkdown } from "@/lib/markdown-extract";
+import { incrementScrapedLinks } from "@/lib/stats-storage";
 import {
   formatMarkdown,
   estimateTokens,
@@ -57,6 +58,12 @@ export async function GET(request: NextRequest) {
         { error: "No readable content found on this page.", pageData },
         { status: 422 }
       );
+    }
+
+    try {
+      await incrementScrapedLinks(1);
+    } catch (statsError) {
+      console.error("Error updating scraped links count:", statsError);
     }
 
     return NextResponse.json(

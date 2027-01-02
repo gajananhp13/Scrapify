@@ -109,14 +109,11 @@ export async function GET(request: NextRequest) {
       aiContentType: classificationResult?.contentType,
     };
 
-    // Update total scraped links count
-    const linksCount = scrapedContent.links.length;
-    if (linksCount > 0) {
-      try {
-        await incrementScrapedLinks(linksCount);
-      } catch (statsError) {
-        console.error('Error updating scraped links count:', statsError);
-      }
+    // Count this URL as one scraped link
+    try {
+      await incrementScrapedLinks(1);
+    } catch (statsError) {
+      console.error("Error updating scraped links count:", statsError);
     }
 
     return NextResponse.json(result, { status: 200 });

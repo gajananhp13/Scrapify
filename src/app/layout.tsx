@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { AppNavbar } from '@/components/app-navbar';
 import { Footer } from '@/components/footer';
+import { FooterGate } from '@/components/footer-gate';
 import { cn } from '@/lib/utils';
 
 const fontSans = Geist({
@@ -60,7 +61,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <AppNavbar />
           <main className="flex-1 w-full">{children}</main>
-          <Footer />
+          <FooterGate>
+            <Footer />
+          </FooterGate>
           <Toaster />
         </ThemeProvider>
       </body>

@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStats, incrementVisitor, incrementScrapedLinks } from '@/lib/stats-storage';
+import { getStats, incrementVisitor } from '@/lib/stats-storage';
 
+export const dynamic = "force-dynamic";
+
+// Scraped-link counts are only incremented server-side by /api/scrape and /api/markdown,
+// so clients cannot inflate them. POST only records a visit.
 export async function GET() {
   try {
     const stats = await getStats();
@@ -17,14 +21,12 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { action, linksCount } = body;
+    const { action } = body;
 
     let stats;
 
     if (action === 'incrementVisitor') {
       stats = await incrementVisitor();
-    } else if (action === 'updateScrapedLinks' && typeof linksCount === 'number' && linksCount > 0) {
-      stats = await incrementScrapedLinks(linksCount);
     } else {
       stats = await getStats();
     }
