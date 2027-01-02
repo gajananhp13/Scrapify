@@ -43,9 +43,9 @@ function Counter({ value }: { value: number }) {
 
 /**
  * Live visitor + scraped-link counters. Records one visit per browser session,
- * and refetches whenever `refreshKey` changes (after a successful scrape).
+ * and refetches on the "scrapify:stats" window event (after a successful scrape).
  */
-export function HomeStats({ refreshKey = 0, className }: { refreshKey?: number; className?: string }) {
+export function HomeStats({ className }: { className?: string }) {
   const [stats, setStats] = useState<Stats | null>(null);
 
   // Record the visit once per session, otherwise just read.
@@ -67,14 +67,16 @@ export function HomeStats({ refreshKey = 0, className }: { refreshKey?: number; 
       .catch(() => setStats({ visitorCount: 0, totalScrapedLinks: 0 }));
   }, []);
 
-  // Refresh after scrapes.
+  // Refresh after scrapes (pages dispatch "scrapify:stats").
   useEffect(() => {
-    if (!refreshKey) return;
-    fetch("/api/stats", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => setStats(toStats(d)))
-      .catch(() => {});
-  }, [refreshKey]);
+    const refresh = () =>
+      fetch("/api/stats", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => setStats(toStats(d)))
+        .catch(() => {});
+    window.addEventListener("scrapify:stats", refresh);
+    return () => window.removeEventListener("scrapify:stats", refresh);
+  }, []);
 
   const items = [
     { icon: Users, label: "visitors", value: stats?.visitorCount ?? 0 },

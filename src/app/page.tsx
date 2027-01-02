@@ -11,7 +11,6 @@ import { UrlInputForm } from "@/components/url-input-form";
 import { ScrapeResultDisplay } from "@/components/scrape-result-display";
 import { MarkdownResultDisplay, type MarkdownResult } from "@/components/markdown-result-display";
 import { ScrapeFlow } from "@/components/scrape-flow";
-import { HomeStats } from "@/components/home-stats";
 import { ScrapeResultSkeleton } from "@/components/scrape-result-skeleton";
 import { AuditReportView } from "@/components/audit-report";
 import { ErrorState, LoadingState } from "@/components/tool-layout";
@@ -66,7 +65,6 @@ export default function Home() {
   const [scraped, setScraped] = useState<ScrapedData | null>(null);
   const [markdown, setMarkdown] = useState<MarkdownResult | null>(null);
   const [report, setReport] = useState<AuditReport | null>(null);
-  const [statsKey, setStatsKey] = useState(0);
   const { toast } = useToast();
   const [, setHistory] = useLocalStorage<ScrapeHistoryItem[]>("scrapifyHistory", []);
 
@@ -84,13 +82,13 @@ export default function Home() {
       if (kind === "scrape") {
         const data = (await getJson(`/api/scrape?url=${encodeURIComponent(url)}`)) as ScrapedData;
         setScraped(data);
-        setStatsKey((k) => k + 1);
+        window.dispatchEvent(new Event("scrapify:stats"));
         setHistory((prev) => [{ ...data, id: generateUniqueId() }, ...prev.slice(0, 49)]);
         toast({ title: "Scrape complete", description: `Extracted data from ${new URL(url).hostname}` });
       } else if (kind === "markdown") {
         const data = (await getJson(`/api/markdown?url=${encodeURIComponent(url)}`)) as MarkdownResult;
         setMarkdown(data);
-        setStatsKey((k) => k + 1);
+        window.dispatchEvent(new Event("scrapify:stats"));
         toast({ title: "Markdown ready", description: `Converted ${new URL(url).hostname}` });
       } else {
         const r = (await getJson(`/api/audit?url=${encodeURIComponent(url)}`)) as AuditReport;
@@ -239,9 +237,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex justify-center">
-              <HomeStats refreshKey={statsKey} />
-            </div>
           </motion.div>
         )}
 

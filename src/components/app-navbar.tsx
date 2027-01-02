@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import React, { useState, useEffect } from "react";
 import { Logo } from "./logo";
 import { ThemeToggleButton } from "./theme-toggle-button";
+import { HomeStats } from "./home-stats";
 
 export const navItems = [
   { href: "/chat", label: "Scraper", desc: "Extract content, links, images & tables", icon: ScanSearch },
@@ -41,10 +42,12 @@ export function AppNavbar() {
           : "border-transparent bg-background/0"
       )}
     >
-      <div className="content-container flex h-14 items-center gap-4">
+      <div className="content-container relative flex h-14 items-center gap-4">
         <Link href="/" className="shrink-0 rounded-md" aria-label="Scrapify home">
           <Logo />
         </Link>
+
+        <HomeStats className="absolute left-1/2 hidden -translate-x-1/2 md:inline-flex" />
 
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggleButton />
