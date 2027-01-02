@@ -11,6 +11,7 @@ import { UrlInputForm } from "@/components/url-input-form";
 import { ScrapeResultDisplay } from "@/components/scrape-result-display";
 import { MarkdownResultDisplay, type MarkdownResult } from "@/components/markdown-result-display";
 import { ScrapeFlow } from "@/components/scrape-flow";
+import { HomeStats } from "@/components/home-stats";
 import { ScrapeResultSkeleton } from "@/components/scrape-result-skeleton";
 import { AuditReportView } from "@/components/audit-report";
 import { ErrorState, LoadingState } from "@/components/tool-layout";
@@ -294,7 +295,8 @@ function HomeFooter() {
       <div className="content-container flex h-12 items-center justify-between gap-4 text-xs text-muted-foreground">
         <div className="flex min-w-0 items-center gap-3">
           <span className="font-medium text-foreground">Scrapify</span>
-          <span className="hidden truncate sm:inline">© {new Date().getFullYear()} · History stays in your browser</span>
+          <span className="hidden truncate lg:inline">© {new Date().getFullYear()}</span>
+          <HomeStats className="border-0 bg-transparent shadow-none" />
         </div>
         <nav className="flex items-center gap-4" aria-label="Footer">
           <Link href="/privacy-policy" className="transition-colors hover:text-foreground">Privacy</Link>

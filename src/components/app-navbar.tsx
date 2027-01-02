@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, ScanSearch, Route, History, Home, ShieldCheck } from "lucide-react";
+import { LayoutGrid, ScanSearch, Route, History, Home, ShieldCheck, Plug } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet";
 import { cn } from "@/lib/utils";
 import React, { useState, useEffect } from "react";
 import { Logo } from "./logo";
 import { ThemeToggleButton } from "./theme-toggle-button";
-import { HomeStats } from "./home-stats";
 
 export const navItems = [
   { href: "/chat", label: "Scraper", desc: "Extract content, links, images & tables", icon: ScanSearch },
   { href: "/audit", label: "Audit", desc: "Score how scrapable a site is", icon: ShieldCheck },
   { href: "/api-routes", label: "API Routes", desc: "Map API docs into typed clients", icon: Route },
+  { href: "/mcp", label: "MCP", desc: "Use Scrapify inside Claude", icon: Plug },
   { href: "/history", label: "History", desc: "Your past scrapes, stored locally", icon: History },
 ];
 
@@ -42,12 +42,10 @@ export function AppNavbar() {
           : "border-transparent bg-background/0"
       )}
     >
-      <div className="content-container relative flex h-14 items-center gap-4">
+      <div className="content-container flex h-14 items-center gap-4">
         <Link href="/" className="shrink-0 rounded-md" aria-label="Scrapify home">
           <Logo />
         </Link>
-
-        <HomeStats className="absolute left-1/2 hidden -translate-x-1/2 md:inline-flex" />
 
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggleButton />
